@@ -47,9 +47,56 @@ Domain priority: industrial AI > defense tech > med tech > enterprise software >
   - Knauf Industries: near 100% distortion compensation
   - Emerson: 80% deviation reduction
 
-## Skills required
+## Environment setup — replicate this session
 
-This project uses the Superpowers plugin for Claude Code.
-Install: https://github.com/anthropics/claude-code-superpowers (or equivalent)
+### Plugins (install via `claude plugin install`)
 
-Skills used: brainstorming, writing-plans, executing-plans
+From the official marketplace:
+```
+claude plugin install superpowers
+claude plugin install frontend-design
+claude plugin install feature-dev
+claude plugin install claude-md-management
+claude plugin install playwright
+claude plugin install figma
+claude plugin install product-tracking-skills
+claude plugin install ralph-loop
+claude plugin install code-simplifier
+```
+
+From the obra marketplace (external superpowers variant):
+```
+claude plugin install superpowers@obra
+```
+
+### Skills used in this project
+
+From `superpowers`:
+- `superpowers:brainstorming` — explored design before writing
+- `superpowers:writing-plans` — produced the implementation plan
+- `superpowers:executing-plans` — executed tasks inline
+
+### Hooks
+
+**SessionStart hook** — injects model routing rules at the start of every session.
+
+Create `~/.claude/hooks/global-session-start.sh`:
+```bash
+#!/usr/bin/env bash
+jq -n '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"GLOBAL: Start every response with [Model: Haiku/Sonnet/Opus]. Route subagents: Haiku=search/reads, Sonnet=code (default), Opus=architecture. Announce every Agent spawn."}}'
+```
+
+Make it executable: `chmod +x ~/.claude/hooks/global-session-start.sh`
+
+Then add to `~/.claude/settings.json` under `hooks.SessionStart` for matchers `startup`, `resume`, and `compact`:
+```json
+{
+  "matcher": "startup",
+  "hooks": [{ "type": "command", "command": "${HOME}/.claude/hooks/global-session-start.sh", "timeout": 10 }]
+}
+```
+
+### Other settings
+
+- `remoteControlAtStartup: true` — enables remote session on start (connect via claude.ai/code or Claude mobile app)
+- `skipDangerousModePermissionPrompt: true` — suppresses repetitive permission prompts in trusted environments
