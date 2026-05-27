@@ -1,0 +1,6 @@
+About
+I build AI-powered B2B SaaS products, and I stay close to the work, using modern tools daily to move faster from insight to decision. From launching a real-time AI monitoring platform to shaping a simulation suite that helps engineers validate designs before committing to expensive production runs, my work sits at the intersection of complex technical problems and real user value.
+ 
+I took the monitoring platform from concept to market, signing 5 enterprise customers within 5 months, reaching 90% model accuracy, and delivering ~$150,000 in annual labor savings per machine. I work hands-on: using Claude Code, OpenClaw, and Figma Make daily for discovery, PRD drafting, competitive analysis, and prototyping.
+ 
+Interested in products that make a real impact.
